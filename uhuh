@@ -1,0 +1,78 @@
+import java.util.Scanner;
+
+public class PlaceAnOrder extends OrderMessages {
+   public static void main(String[] args) {
+      Scanner scanner = new Scanner(System.in);
+      
+      System.out.println("  ITEM NUMBER  |  PRICE($)\n" +
+                         "      111      |   0.89\n" +
+                         "      222      |   1.47\n" +
+                         "      333      |   2.43\n" + 
+                         "      444      |   5.99\n");
+      
+      int itemNum = 0;
+      int quantity = 0;
+      boolean isValidNumber = true;
+       
+      try{
+      System.out.print("Enter item number: ");
+      String itemStr = scanner.nextLine();
+      itemNum = Integer.parseInt(itemStr);
+      }
+      catch(NumberFormatException e) {
+         System.out.println(OrderMessages.errorMessages[0]);
+         isValidNumber = false;
+      }
+      
+      if(isValidNumber) {
+         try {
+            System.out.print("Enter quantity: ");
+            String qtyStr = scanner.nextLine();
+            quantity = Integer.parseInt(qtyStr);
+         }
+         catch(NumberFormatException e) {
+            System.out.print(OrderMessages.errorMessages[3]);
+            isValidNumber = false;
+         }
+      }
+      
+      if(isValidNumber) {
+         try{            
+            if(itemNum < 0) 
+               throw new OrderException(OrderMessages.errorMessages[1]);
+            else if(itemNum > 9999)
+               throw new OrderException(OrderMessages.errorMessages[2]);
+            else if(quantity < 1)
+               throw new OrderException(OrderMessages.errorMessages[4]);   
+            else if(quantity > 12)
+               throw new OrderException(OrderMessages.errorMessages[5]);
+            
+            double price = 0; 
+            boolean isValid = true;
+   
+            if(itemNum == 111)
+              price = 0.89 * quantity;
+            else if(itemNum == 222)
+               price = 1.47 * quantity;
+            else if(itemNum == 333)
+               price = 2.43 * quantity;
+            else if(itemNum == 444)
+               price = 5.99 * quantity;
+            else
+               isValid = false;
+               
+            if(!isValid)
+               throw new OrderException(OrderMessages.errorMessages[6]); 
+               
+            System.out.println("\nTotal amount due: $" + price);   
+         }
+         catch(NumberFormatException e) { 
+            System.out.println(OrderMessages.errorMessages[0]);
+         }
+         catch(OrderException e) {
+            System.out.println(e.getMessage());
+         }
+    }
+    scanner.close();
+   }
+}
